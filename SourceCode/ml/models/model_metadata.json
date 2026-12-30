@@ -1,0 +1,332 @@
+{
+  "selected_model": "LogisticRegression",
+  "selection_criterion": "validation_roc_auc_then_macro_f1",
+  "dataset_protocol": {
+    "total_subjects": 120,
+    "train_subjects": 84,
+    "val_subjects": 18,
+    "test_subjects": 18,
+    "train_samples": 3360,
+    "val_samples": 720,
+    "test_samples": 720,
+    "subject_overlap": 0
+  },
+  "features": [
+    "blink_rate_1m",
+    "incomplete_blink_ratio",
+    "perclos_1m",
+    "mean_blink_dur_ms",
+    "ear_ratio_to_baseline",
+    "viewing_dist_cm",
+    "continuous_screen_min",
+    "head_pitch_deg"
+  ],
+  "feature_labels_zh": {
+    "blink_rate_1m": "近 1 分钟眨眼频率",
+    "incomplete_blink_ratio": "不完全眨眼占比",
+    "perclos_1m": "眼睑闭合占比 (PERCLOS)",
+    "mean_blink_dur_ms": "平均单次闭眼时长",
+    "ear_ratio_to_baseline": "EAR 相对个人基线比",
+    "viewing_dist_cm": "估计屏幕视距 (cm)",
+    "continuous_screen_min": "连续无休盯屏时长",
+    "head_pitch_deg": "低头俯仰角度"
+  },
+  "train_feature_stats": {
+    "blink_rate_1m": {
+      "mean": 8.7474,
+      "std": 5.0349,
+      "direction": -1
+    },
+    "incomplete_blink_ratio": {
+      "mean": 0.4838,
+      "std": 0.1988,
+      "direction": 1
+    },
+    "perclos_1m": {
+      "mean": 0.2308,
+      "std": 0.1102,
+      "direction": 1
+    },
+    "mean_blink_dur_ms": {
+      "mean": 209.6696,
+      "std": 58.9874,
+      "direction": 1
+    },
+    "ear_ratio_to_baseline": {
+      "mean": 0.8722,
+      "std": 0.1121,
+      "direction": -1
+    },
+    "viewing_dist_cm": {
+      "mean": 27.6491,
+      "std": 7.1297,
+      "direction": -1
+    },
+    "continuous_screen_min": {
+      "mean": 27.8834,
+      "std": 15.459,
+      "direction": 1
+    },
+    "head_pitch_deg": {
+      "mean": 28.524,
+      "std": 9.6957,
+      "direction": 1
+    }
+  },
+  "permutation_importance": [
+    {
+      "feature": "blink_rate_1m",
+      "label_zh": "近 1 分钟眨眼频率",
+      "mean_auc_drop": 0.06711,
+      "std_auc_drop": 0.00542,
+      "normalized_weight": 0.4079
+    },
+    {
+      "feature": "continuous_screen_min",
+      "label_zh": "连续无休盯屏时长",
+      "mean_auc_drop": 0.05379,
+      "std_auc_drop": 0.00738,
+      "normalized_weight": 0.3269
+    },
+    {
+      "feature": "viewing_dist_cm",
+      "label_zh": "估计屏幕视距 (cm)",
+      "mean_auc_drop": 0.02719,
+      "std_auc_drop": 0.00768,
+      "normalized_weight": 0.1653
+    },
+    {
+      "feature": "perclos_1m",
+      "label_zh": "眼睑闭合占比 (PERCLOS)",
+      "mean_auc_drop": 0.0087,
+      "std_auc_drop": 0.00209,
+      "normalized_weight": 0.0529
+    },
+    {
+      "feature": "incomplete_blink_ratio",
+      "label_zh": "不完全眨眼占比",
+      "mean_auc_drop": 0.00374,
+      "std_auc_drop": 0.00303,
+      "normalized_weight": 0.0227
+    },
+    {
+      "feature": "ear_ratio_to_baseline",
+      "label_zh": "EAR 相对个人基线比",
+      "mean_auc_drop": 0.00267,
+      "std_auc_drop": 0.00181,
+      "normalized_weight": 0.0162
+    },
+    {
+      "feature": "mean_blink_dur_ms",
+      "label_zh": "平均单次闭眼时长",
+      "mean_auc_drop": 0.00129,
+      "std_auc_drop": 0.00066,
+      "normalized_weight": 0.0079
+    },
+    {
+      "feature": "head_pitch_deg",
+      "label_zh": "低头俯仰角度",
+      "mean_auc_drop": 6e-05,
+      "std_auc_drop": 0.00059,
+      "normalized_weight": 0.0004
+    }
+  ],
+  "validation_metrics": {
+    "RuleBaseline": {
+      "accuracy": 0.6472,
+      "macro_f1": 0.6403,
+      "precision": 0.7593,
+      "recall_tpr": 0.4828,
+      "fpr": 0.1701,
+      "fnr": 0.5172,
+      "roc_auc": 0.7402,
+      "pr_auc": 0.7562,
+      "brier": 0.2232,
+      "tn": 283,
+      "fp": 58,
+      "fn": 196,
+      "tp": 183
+    },
+    "LogisticRegression": {
+      "accuracy": 0.6667,
+      "macro_f1": 0.6661,
+      "precision": 0.6873,
+      "recall_tpr": 0.6728,
+      "fpr": 0.3402,
+      "fnr": 0.3272,
+      "roc_auc": 0.747,
+      "pr_auc": 0.7651,
+      "brier": 0.2035,
+      "tn": 225,
+      "fp": 116,
+      "fn": 124,
+      "tp": 255
+    },
+    "RandomForest": {
+      "accuracy": 0.6667,
+      "macro_f1": 0.6667,
+      "precision": 0.705,
+      "recall_tpr": 0.6306,
+      "fpr": 0.2933,
+      "fnr": 0.3694,
+      "roc_auc": 0.7446,
+      "pr_auc": 0.7607,
+      "brier": 0.2049,
+      "tn": 241,
+      "fp": 100,
+      "fn": 140,
+      "tp": 239
+    },
+    "GradientBoosting": {
+      "accuracy": 0.6667,
+      "macro_f1": 0.6665,
+      "precision": 0.6936,
+      "recall_tpr": 0.657,
+      "fpr": 0.3226,
+      "fnr": 0.343,
+      "roc_auc": 0.7408,
+      "pr_auc": 0.7568,
+      "brier": 0.2071,
+      "tn": 231,
+      "fp": 110,
+      "fn": 130,
+      "tp": 249
+    }
+  },
+  "test_metrics": {
+    "RuleBaseline": {
+      "accuracy": 0.675,
+      "macro_f1": 0.663,
+      "precision": 0.7609,
+      "recall_tpr": 0.4944,
+      "fpr": 0.1503,
+      "fnr": 0.5056,
+      "roc_auc": 0.7533,
+      "pr_auc": 0.7403,
+      "brier": 0.2132,
+      "tn": 311,
+      "fp": 55,
+      "fn": 179,
+      "tp": 175
+    },
+    "LogisticRegression": {
+      "accuracy": 0.7028,
+      "macro_f1": 0.7028,
+      "precision": 0.6892,
+      "recall_tpr": 0.7203,
+      "fpr": 0.3142,
+      "fnr": 0.2797,
+      "roc_auc": 0.7669,
+      "pr_auc": 0.7595,
+      "brier": 0.1971,
+      "tn": 251,
+      "fp": 115,
+      "fn": 99,
+      "tp": 255
+    },
+    "RandomForest": {
+      "accuracy": 0.7028,
+      "macro_f1": 0.7026,
+      "precision": 0.7011,
+      "recall_tpr": 0.6893,
+      "fpr": 0.2842,
+      "fnr": 0.3107,
+      "roc_auc": 0.7622,
+      "pr_auc": 0.7567,
+      "brier": 0.1992,
+      "tn": 262,
+      "fp": 104,
+      "fn": 110,
+      "tp": 244
+    },
+    "GradientBoosting": {
+      "accuracy": 0.6986,
+      "macro_f1": 0.6984,
+      "precision": 0.6963,
+      "recall_tpr": 0.6864,
+      "fpr": 0.2896,
+      "fnr": 0.3136,
+      "roc_auc": 0.7529,
+      "pr_auc": 0.7471,
+      "brier": 0.2025,
+      "tn": 260,
+      "fp": 106,
+      "fn": 111,
+      "tp": 243
+    }
+  },
+  "subgroup_audit": {
+    "no_glasses": {
+      "accuracy": 0.725,
+      "macro_f1": 0.724,
+      "precision": 0.7157,
+      "recall_tpr": 0.6986,
+      "fpr": 0.2511,
+      "fnr": 0.3014,
+      "roc_auc": 0.7811,
+      "pr_auc": 0.7648,
+      "brier": 0.1909,
+      "tn": 173,
+      "fp": 58,
+      "fn": 63,
+      "tp": 146,
+      "n_samples": 440,
+      "n_subjects": 11
+    },
+    "wears_glasses": {
+      "accuracy": 0.6679,
+      "macro_f1": 0.6637,
+      "precision": 0.6566,
+      "recall_tpr": 0.7517,
+      "fpr": 0.4222,
+      "fnr": 0.2483,
+      "roc_auc": 0.746,
+      "pr_auc": 0.7631,
+      "brier": 0.207,
+      "tn": 78,
+      "fp": 57,
+      "fn": 36,
+      "tp": 109,
+      "n_samples": 280,
+      "n_subjects": 7
+    },
+    "normal_light": {
+      "accuracy": 0.7021,
+      "macro_f1": 0.702,
+      "precision": 0.6613,
+      "recall_tpr": 0.7354,
+      "fpr": 0.3268,
+      "fnr": 0.2646,
+      "roc_auc": 0.7678,
+      "pr_auc": 0.7319,
+      "brier": 0.1975,
+      "tn": 173,
+      "fp": 84,
+      "fn": 59,
+      "tp": 164,
+      "n_samples": 480,
+      "n_subjects": 12
+    },
+    "low_light": {
+      "accuracy": 0.7042,
+      "macro_f1": 0.7033,
+      "precision": 0.7459,
+      "recall_tpr": 0.6947,
+      "fpr": 0.2844,
+      "fnr": 0.3053,
+      "roc_auc": 0.7697,
+      "pr_auc": 0.8164,
+      "brier": 0.1964,
+      "tn": 78,
+      "fp": 31,
+      "fn": 40,
+      "tp": 91,
+      "n_samples": 240,
+      "n_subjects": 6
+    }
+  },
+  "risk_bands": {
+    "mild_threshold": 45,
+    "high_threshold": 70
+  }
+}

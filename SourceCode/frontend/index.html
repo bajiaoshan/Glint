@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-accent="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Glint" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%2334d399' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2334d399'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>Glint V3.0 — iOS Calm Eye-Strain Companion</title>
+  <link rel="stylesheet" href="/src/styles/app.css" />
+</head>
+<body>
+  <div class="stage-layout">
+    <div class="iphone-shell">
+      <div class="iphone-screen" id="iphoneScreen">
+        <!-- Full-Bezel Peripheral Eye-Care Glow (Works across Monitor & Video Modes) -->
+        <div class="peripheral-glow" id="peripheralGlow"></div>
+
+        <!-- iOS Status Bar + Dynamic Island -->
+        <header class="ios-statusbar">
+          <span class="status-time" id="statusClock">21:18</span>
+          <button class="dynamic-island" id="dynamicIsland" type="button">
+            <span class="island-dot" id="islandDot"></span>
+            <span id="islandText">Glint · 待机</span>
+          </button>
+          <span class="status-icons">
+            <span>5G</span>
+            <span class="battery-pill"><span class="battery-fill"></span></span>
+          </span>
+        </header>
+
+        <main class="app-content" id="appContent">
+          <!-- VIEW 1: Monitor -->
+          <section class="view-panel active" id="view-monitor">
+            <div class="view-head">
+              <div class="brand-word">Glint</div>
+              <span class="state-tag" id="stateTag">专注正常</span>
+            </div>
+
+            <div class="gauge-stage">
+              <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+                  <circle class="ring-ticks" cx="110" cy="110" r="102"></circle>
+                  <circle class="ring-track" cx="110" cy="110" r="90"></circle>
+                  <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="90" stroke-dasharray="565.48" stroke-dashoffset="441"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-kicker">FATIGUE INDEX</div>
+                  <div class="ring-number" id="valRisk">--</div>
+                  <div class="ring-unit" id="ringUnit">点击下方开启监测</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hairline-strip">
+              <div class="strip-cell">
+                <div class="strip-label">眨眼频率</div>
+                <div class="strip-val"><span id="valBlink">--</span><small>/分</small></div>
+              </div>
+              <div class="strip-cell">
+                <div class="strip-label">估计视距</div>
+                <div class="strip-val"><span id="valDist">--</span><small>cm</small></div>
+              </div>
+              <div class="strip-cell">
+                <div class="strip-label">持续用眼</div>
+                <div class="strip-val"><span id="valDur">0</span><small>分</small></div>
+              </div>
+            </div>
+
+            <!-- Progressive Disclosure Visual Metrics Drawer (R1-P1) -->
+            <button class="detail-toggle-btn" id="btnToggleDetail" type="button">
+              <span>实时视觉明细</span>
+              <span id="detailArrow">+</span>
+            </button>
+            <div class="detail-drawer" id="detailDrawer">
+              <div class="detail-kv"><span>EAR 基线比</span><strong id="detEar">--</strong></div>
+              <div class="detail-kv"><span>PERCLOS</span><strong id="detPerclos">--</strong></div>
+              <div class="detail-kv"><span>不完全眨眼</span><strong id="detIncomp">--</strong></div>
+              <div class="detail-kv"><span>阈值偏置</span><strong id="detBias">0.0</strong></div>
+            </div>
+
+            <div class="scene-line-tabs" id="sceneTabs">
+              <button class="scene-line-btn active" data-scene="阅读" type="button">阅读</button>
+              <button class="scene-line-btn" data-scene="视频" type="button">视频</button>
+              <button class="scene-line-btn" data-scene="夜间" type="button">夜间</button>
+            </div>
+
+            <div class="action-stack">
+              <button class="btn-line-primary" id="btnStartLive" type="button">开启端侧视觉监测</button>
+              <div class="btn-pair">
+                <button class="btn-line-outline" id="btnOpenVideoMode" type="button">视频实景</button>
+                <button class="btn-line-outline" id="btnManualBreak" type="button">20 秒微休息</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: Calibration -->
+          <section class="view-panel" id="view-calibration">
+            <div class="view-head">
+              <div class="brand-word">基线校准</div>
+              <span class="state-tag" id="calibTag">端侧本地</span>
+            </div>
+
+            <div class="gauge-stage">
+              <div class="ring-wrap">
+                <video id="calibVideo" class="cam-preview-circle" autoplay playsinline muted></video>
+                <svg class="ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+                  <circle class="ring-ticks" cx="110" cy="110" r="102"></circle>
+                  <circle class="ring-track" cx="110" cy="110" r="90"></circle>
+                  <circle class="ring-progress" id="calibRing" cx="110" cy="110" r="90" stroke-dasharray="565.48" stroke-dashoffset="565.48"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-kicker">CALIBRATION</div>
+                  <div class="ring-number" id="calibPct">10s</div>
+                  <div class="ring-unit" id="calibStatus">自然注视 · 眨眼 3 次</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hairline-list">
+              <div class="hairline-row">
+                <span>图像处理</span>
+                <strong>本机内存 · 零上传</strong>
+              </div>
+              <div class="hairline-row">
+                <span>基准眼睑比</span>
+                <strong id="baseEar">0.29</strong>
+              </div>
+              <div class="hairline-row">
+                <span>基准视距</span>
+                <strong id="baseDist">34 cm</strong>
+              </div>
+            </div>
+
+            <div class="action-stack">
+              <button class="btn-line-primary" id="btnRunCalib" type="button">开始 10 秒校准</button>
+              <button class="btn-line-outline" id="btnFallbackMode" type="button">无摄像头节律模式</button>
+            </div>
+          </section>
+
+          <!-- VIEW 3: Insights & Live ML Model -->
+          <section class="view-panel" id="view-insights">
+            <div class="view-head">
+              <div class="brand-word">趋势</div>
+              <span class="state-tag" id="insightSummary">微休息 0 次</span>
+            </div>
+
+            <div class="section-block">
+              <div class="section-header">
+                <span class="section-title">近期眨眼节律（次/分）</span>
+                <span class="section-num" id="avgBlinkNum">均值 --</span>
+              </div>
+              <div class="line-chart-box">
+                <div class="stem-chart" id="stemChart"></div>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-header">
+                <span class="section-title">模型置换重要性</span>
+                <span class="section-num" id="modelNameTag">--</span>
+              </div>
+              <div id="weightList"></div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: Settings -->
+          <section class="view-panel" id="view-settings">
+            <div class="view-head">
+              <div class="brand-word">设置</div>
+              <span class="state-tag" id="themeNameTag">Emerald</span>
+            </div>
+
+            <div class="hairline-list">
+              <div class="hairline-row">
+                <span>主题强调色</span>
+                <div class="swatch-row" id="appSwatches">
+                  <button class="swatch active" data-color="emerald" title="Emerald 绿" type="button"><span class="swatch-core" style="background:#34d399;"></span></button>
+                  <button class="swatch" data-color="glacier" title="Glacier 蓝" type="button"><span class="swatch-core" style="background:#60a5fa;"></span></button>
+                  <button class="swatch" data-color="amber" title="Amber 琥珀" type="button"><span class="swatch-core" style="background:#f5b963;"></span></button>
+                  <button class="swatch" data-color="violet" title="Violet 紫" type="button"><span class="swatch-core" style="background:#a78bfa;"></span></button>
+                  <button class="swatch" data-color="mono" title="Mono 极简" type="button"><span class="swatch-core" style="background:#d4d8df;"></span></button>
+                </div>
+              </div>
+              <div class="hairline-row">
+                <span>外观模式</span>
+                <button class="pill-toggle" id="btnThemeToggle" type="button">浅色</button>
+              </div>
+              <div class="hairline-row">
+                <span>个体阈值偏置</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <strong id="biasDisplay">0.0</strong>
+                  <button class="pill-toggle" id="btnTightenBias" type="button" title="感到眼干但未提醒时调严">眼干调严</button>
+                </div>
+              </div>
+              <div class="hairline-row">
+                <span>30 分钟免打扰</span>
+                <button class="pill-toggle" id="btnDnd" type="button">关闭</button>
+              </div>
+              <div class="hairline-row">
+                <span>导出本机数据</span>
+                <a class="pill-toggle" href="/api/data/export" download="glint_local_records.csv" style="text-decoration:none;">导出 CSV</a>
+              </div>
+              <div class="hairline-row">
+                <span>本地记录</span>
+                <button class="pill-toggle danger" id="btnOpenClearSheet" type="button">清空</button>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- V2.0 VIDEO COMPANION OVERLAY (Shows Edge Eye-Care Light + Non-Blocking Mini Pill + Paused Sheet) -->
+        <section class="video-scene-overlay" id="videoOverlay" aria-label="视频观看实景护眼模式">
+          <div class="video-top-row">
+            <button class="video-back-btn" id="btnCloseVideoMode" type="button">← 返回监测</button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="video-back-btn" id="btnVideoOrient" type="button">横屏</button>
+              <span class="state-tag" id="videoStateTag">视频护眼</span>
+            </div>
+          </div>
+
+          <div class="video-canvas-stage">
+            <div class="video-frame-box">
+              <span class="video-play-badge" id="videoPlayBadge">PLAYING · 1080P</span>
+              <svg class="video-wave-svg" viewBox="0 0 320 76" aria-hidden="true">
+                <path d="M0 44 Q 40 16, 80 42 T 160 36 T 240 46 T 320 30" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                <path d="M0 50 Q 50 26, 100 48 T 200 32 T 320 44" fill="none" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+              </svg>
+              <div class="video-subtitle-line">边缘护眼灯沿圆角泛光，不遮挡画面与字幕</div>
+            </div>
+
+            <div class="video-scrubber">
+              <button class="video-play-btn" id="btnVideoPlayPause" type="button" title="播放或暂停视频">❚❚</button>
+              <div class="scrubber-track"><div class="scrubber-fill" id="videoProgressBar"></div></div>
+              <span class="scrubber-time" id="videoTimeText">08:24</span>
+            </div>
+          </div>
+
+          <!-- Non-Blocking Floating Mini Pill (Only appears during high risk while playing) -->
+          <div class="video-float-pill" id="videoFloatPill">
+            <div class="float-pill-info">
+              <span class="float-pill-dot"></span>
+              <span id="floatPillText">眨眼 5/分 · 23cm</span>
+            </div>
+            <div class="float-pill-actions">
+              <button class="mini-pill-btn primary" id="btnFloatRest" type="button">微休 20s</button>
+              <button class="mini-pill-btn" id="btnFloatNotTired" type="button">不累</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Micro-Break Bottom Sheet -->
+        <div class="sheet-backdrop" id="sheetBackdrop">
+          <div class="bottom-sheet" role="dialog" aria-modal="true">
+            <div class="sheet-handle"></div>
+
+            <div id="sheetPrompt">
+              <div class="sheet-title-row">
+                <span class="sheet-title">放松 20 秒</span>
+                <span class="state-tag warn" id="sheetRiskTag">风险 --</span>
+              </div>
+              <div class="sheet-reasons" id="sheetReasons"></div>
+              <div class="action-stack" style="margin-top:0;">
+                <button class="btn-line-primary" id="btnStartRest" type="button">开始 20 秒远眺</button>
+                <div class="btn-pair">
+                  <button class="btn-line-outline" id="btnSnooze" type="button">稍后 5 分钟</button>
+                  <button class="btn-line-outline" id="btnNotTired" type="button">此刻不累</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rest-panel" id="restPanel">
+              <div class="rest-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+                  <circle class="ring-track" cx="110" cy="110" r="90"></circle>
+                  <circle class="ring-progress" id="restProgress" cx="110" cy="110" r="90" stroke-dasharray="565.48" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div class="rest-num" id="restNum">20</div>
+                  <div class="rest-label" id="restCue">远眺 6 米外</div>
+                </div>
+              </div>
+              <button class="btn-line-outline" id="btnCloseRest" type="button">结束</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- iOS Destructive Clear Confirm Action Sheet (R1-P5 Closure) -->
+        <div class="sheet-backdrop" id="clearBackdrop">
+          <div class="bottom-sheet" role="dialog" aria-modal="true">
+            <div class="sheet-handle"></div>
+            <div class="sheet-title-row">
+              <span class="sheet-title">清空本机记录</span>
+              <span class="state-tag paused">不可撤销</span>
+            </div>
+            <div class="action-stack" style="margin-top:0;">
+              <button class="btn-line-danger" id="btnConfirmClear" type="button">确认清空全部本地记录</button>
+              <button class="btn-line-outline" id="btnCancelClear" type="button">取消</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vector Stroke Tab Bar -->
+        <nav class="ios-tabbar" aria-label="主导航">
+          <button class="tab-item active" data-tab="monitor" type="button">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/></svg>
+            <span>监测</span>
+          </button>
+          <button class="tab-item" data-tab="calibration" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>校准</span>
+          </button>
+          <button class="tab-item" data-tab="insights" type="button">
+            <svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19V14"/></svg>
+            <span>趋势</span>
+          </button>
+          <button class="tab-item" data-tab="settings" type="button">
+            <svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2"/></svg>
+            <span>设置</span>
+          </button>
+        </nav>
+
+        <div class="home-indicator"></div>
+        <video id="hiddenVideo" class="hidden-video" autoplay playsinline muted></video>
+      </div>
+    </div>
+
+    <!-- Desktop Companion Dock (V2.0 Live + Video Scenario Testing) -->
+    <aside class="desktop-dock">
+      <div class="dock-head">
+        <h2>Glint Live</h2>
+        <span class="dock-tag">V3.0</span>
+      </div>
+
+      <div class="dock-group">
+        <div class="dock-label">画面模式</div>
+        <div class="dock-list">
+          <button class="dock-btn active" id="dockViewMonitor" type="button"><span>护眼监测仪表盘</span><span>APP</span></button>
+          <button class="dock-btn" id="dockViewVideo" type="button"><span>视频实景护眼叠加</span><span>VIDEO</span></button>
+        </div>
+      </div>
+
+      <div class="dock-group">
+        <div class="dock-label">端侧输入信号</div>
+        <div class="dock-list">
+          <button class="dock-btn" id="dockCamBtn" type="button"><span>前置摄像头（端侧）</span><span>CAM</span></button>
+          <button class="dock-btn" id="dockSimNormal" type="button"><span>仿真 · 专注正常</span><span>LOW</span></button>
+          <button class="dock-btn" id="dockSimMild" type="button"><span>仿真 · 边缘护眼灯</span><span>MILD</span></button>
+          <button class="dock-btn" id="dockSimHigh" type="button"><span>仿真 · 高疲劳干预</span><span>HIGH</span></button>
+          <button class="dock-btn" id="dockSimDark" type="button"><span>仿真 · 弱光挂起</span><span>DARK</span></button>
+        </div>
+      </div>
+
+      <div class="dock-group">
+        <div class="dock-label">护眼强调色</div>
+        <div class="swatch-row" id="dockSwatches">
+          <button class="swatch active" data-color="emerald" title="Emerald" type="button"><span class="swatch-core" style="background:#34d399;"></span></button>
+          <button class="swatch" data-color="glacier" title="Glacier" type="button"><span class="swatch-core" style="background:#60a5fa;"></span></button>
+          <button class="swatch" data-color="amber" title="Amber" type="button"><span class="swatch-core" style="background:#f5b963;"></span></button>
+          <button class="swatch" data-color="violet" title="Violet" type="button"><span class="swatch-core" style="background:#a78bfa;"></span></button>
+          <button class="swatch" data-color="mono" title="Mono" type="button"><span class="swatch-core" style="background:#d4d8df;"></span></button>
+        </div>
+      </div>
+
+      <div class="dock-meta">
+        <div>模型：<strong id="dockModel">--</strong></div>
+        <div>推理延迟：<strong id="dockLatency">-- ms</strong></div>
+        <div>信号源：<strong id="dockSource">待机</strong></div>
+        <div>置信度：<strong id="dockConf">--</strong></div>
+        <div>iPhone 联调：<strong id="dockLanUrl">--</strong></div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/js/app.js"></script>
+</body>
+</html>

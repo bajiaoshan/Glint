@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "name": "health_and_anti_leakage_protocol",
+      "passed": true
+    },
+    {
+      "name": "sqlite_profile_persistence",
+      "passed": true
+    },
+    {
+      "name": "risk_monotonicity_and_lowlight_gating",
+      "passed": true,
+      "scores": {
+        "normal": 7.4,
+        "mild": 44.6,
+        "high": 79.4
+      }
+    },
+    {
+      "name": "human_in_the_loop_bias_calibration",
+      "passed": true,
+      "risk_before": 79.4,
+      "risk_after": 74.9
+    },
+    {
+      "name": "sqlite_insights_aggregation",
+      "passed": true
+    },
+    {
+      "name": "live_browser_zero_errors_and_captures",
+      "passed": true
+    }
+  ],
+  "inference_latency_ms": {
+    "n_calls": 50,
+    "mean_ms": 3.05,
+    "p95_ms": 4.555,
+    "max_ms": 8.717
+  }
+}

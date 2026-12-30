@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+*.sqlite3
+*.sqlite3-journal
+*.db
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.lnk
+.env
+.env.*
